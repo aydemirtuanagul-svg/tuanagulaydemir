@@ -1,36 +1,99 @@
-# Merhaba, Ben Tuana Gülaydemir 👋
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuana Gül Aydemir – CV</title>
+<style>
+:root{
+  --bg:#f6f3ee; --surface:#ffffff; --text:#1f2a2e; --muted:#5d6b70;
+  --accent:#2f6f6a; --line:#d9d4ca;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14201f; --surface:#1b2b2a; --text:#e8efec; --muted:#a3b3ae; --accent:#7fc7bd; --line:#2d423f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Georgia,"Times New Roman",serif; line-height:1.65;
+}
+.wrap{max-width:720px; margin:0 auto; padding:56px 22px 72px}
+h1{font-size:clamp(2.2rem,7vw,3.4rem); line-height:1.1; margin:0 0 8px; letter-spacing:-.01em}
+.role{font-size:1.15rem; color:var(--muted); margin:0 0 28px}
+h2{font-size:1.35rem; margin:44px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--accent)}
+p{margin:0 0 12px; max-width:68ch}
+.item{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent);
+  border-radius:6px; padding:16px 18px; margin-bottom:14px}
+.item h3{margin:0 0 2px; font-size:1.05rem}
+.item .meta{color:var(--muted); font-size:.95rem; margin:0}
+ul.tags{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px}
+ul.tags li{border:1px solid var(--accent); color:var(--accent); border-radius:999px; padding:4px 14px; font-size:.95rem}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+footer{margin-top:48px; color:var(--muted); font-size:.9rem}
+@media print{ body{background:#fff; color:#000} .item{break-inside:avoid} }
+</style>
+</head>
+<body>
+<main class="wrap">
 
-**İstanbul Sabahattin Zaim Üniversitesi — Sosyal Hizmet Bölümü (2. Sınıf Öğrencisi)**
+  <header>
+    <h1>Tuana Gül Aydemir</h1>
+    <p class="role">Sosyal Hizmet öğrencisi · İstanbul</p>
+  </header>
 
-İnsan hakları, sosyal adalet, dezavantajlı grupların güçlendirilmesi ve psikososyal destek alanlarına ilgi duyan sosyal hizmet öğrencisiyim. Akademik çalışmalarımı kuramsal yaklaşımlar, vaka/gözlem analizleri ve toplumsal farkındalık projeleriyle destekliyorum.
+  <section>
+    <h2>Hakkımda</h2>
+    <p>İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümünde 2. sınıf öğrencisiyim. İnsanlarla çalışmayı, toplumsal sorunlara çözüm üretmeyi ve sürekli öğrenmeyi önemsiyorum. İngilizcemi bir kursta geliştiriyorum.</p>
+  </section>
 
----
+  <section>
+    <h2>Eğitim</h2>
+    <div class="item">
+      <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
+      <p class="meta">Sosyal Hizmet (Lisans) · 2. sınıf · Devam ediyor</p>
+    </div>
+  </section>
 
-## 📌 İletişim & Bağlantılar
+  <section>
+    <h2>Dil</h2>
+    <div class="item">
+      <h3>İngilizce</h3>
+      <p class="meta">Kursa devam ediyorum (seviye: ...)</p>
+    </div>
+    <div class="item">
+      <h3>Türkçe</h3>
+      <p class="meta">Ana dil</p>
+    </div>
+  </section>
 
-- **E-posta:** aydemirtuanagül@gmail.com
-- **Portfolyo / Web:** [tuanagulaydemir.github.io](https://tuanagulaydemir.github.io)
-- **Konum:** İstanbul, Türkiye
+  <section>
+    <h2>Beceriler</h2>
+    <ul class="tags">
+      <li>Empati</li>
+      <li>Aktif dinleme</li>
+      <li>İletişim</li>
+      <li>Takım çalışması</li>
+      <li>Sorumluluk bilinci</li>
+    </ul>
+  </section>
 
----
+  <section>
+    <h2>Staj ve gönüllülük</h2>
+    <div class="item">
+      <h3>Kurum / proje adı</h3>
+      <p class="meta">Tarih · Görev</p>
+    </div>
+  </section>
 
-## 🎓 Eğitim
+  <section>
+    <h2>İletişim</h2>
+    <p>E-posta: <a href="mailto:ornek@mail.com">ornek@mail.com</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/kullanici-adin">linkedin.com/in/kullanici-adin</a></p>
+  </section>
 
-- **İstanbul Sabahattin Zaim Üniversitesi** — *Lisans, Sosyal Hizmet (2. Sınıf)* | `[Başlangıç Yılı] – Devam Ediyor`
-  - **Odak Alanlar:** Sosyal Hizmet Alanları, Gelişim Psikolojisi, Sosyal Psikoloji, İktisat, Yönetim ve Organizasyon, Atatürk İlkeleri ve İnkılap Tarihi.
-
----
-
-## 📂 Seçili Çalışmalar ve Projeler
-
-- **Gelişim Kuramları Gözlem ve Analiz Çalışması:** Bebeklik dönemi gelişim özelliklerinin Freud, Erikson ve Piaget kuramları çerçevesinde incelenmesi ve sunum materyali haline getirilmesi.
-- **Sosyal Hizmet Alanları ve Toplumsal Farkındalık Çalışmaları:** Farklı sosyal hizmet alanlarına yönelik karşılaştırmalı incelemeler, bilgilendirici sunumlar ve eğitim/farkındalık materyalleri.
-- **Dijital Arşiv ve Sunum Dosyaları:** Akademik özetler, karşılaştırmalı tablolar ve proje dokümanlarının düzenli sunumu.
-
----
-
-## 🛠️ Yetkinlikler ve Araçlar
-
-- **Mesleki & Akademik:** Kuramsal analiz, gözlem ve değerlendirme raporu hazırlama, sunum tasarımı, literatür taraması, ekip çalışması.
-- **Dijital Araçlar:** Microsoft PowerPoint, Word, PDF düzenleme araçları, Git / GitHub, temel web/içerik düzenleme.
-- **Diller:** Türkçe (Ana dil), İngilizce (Kurs eğitimi devam ediyor).
+  <footer>© 2026 Tuana Gül Aydemir</footer>
+</main>
+</body>
+</html>
