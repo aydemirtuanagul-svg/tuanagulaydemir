@@ -4,25 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tuana Gül | Kuzeyin yıldızına olan sevdam</title>
-<meta name="description" content="Sinoplu sosyal hizmet öğrencisi. Doğayı çeker, yeni yerler keşfeder, İngilizce öğrenir.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<meta name="description" content="Sinoplu sosyal hizmet öğrencisi. Gezmeyi, müziği ve doğa fotoğrafını sever.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* ===== TEMALAR: kuzey yıldızı ve gökyüzü renkleri. İstersen değiştir! ===== */
-:root, [data-theme="kuzey"]{
-  --sky:#e6f3ff; --far:#b5d8f5; --mid:#6fa8dc; --near:#2f5f9e; --ink:#0f2747; --paper:#f4f9ff; --accent:#ffd96b;
-}
-[data-theme="gokyuzu"]{
-  --sky:#dff1fb; --far:#a8dcec; --mid:#5bb3d0; --near:#1f6f8f; --ink:#0b3042; --paper:#f2fafd; --accent:#ffb067;
-}
-[data-theme="safak"]{
-  --sky:#ece6ff; --far:#c6bdf0; --mid:#8f86d6; --near:#4a4596; --ink:#1d1a45; --paper:#f7f5ff; --accent:#ff9fb8;
-}
-[data-theme="deniz"]{
-  --sky:#e0f7f4; --far:#a9e0d8; --mid:#5cb9b0; --near:#23766f; --ink:#0b3331; --paper:#f1fbf9; --accent:#7aa8ff;
-}
+/* ===== TEMALAR: istersen renkleri değiştir! ===== */
+:root, [data-theme="kuzey"]{--sky:#e6f3ff;--far:#b5d8f5;--mid:#6fa8dc;--near:#2f5f9e;--ink:#0f2747;--paper:#f4f9ff;--accent:#ffd96b}
+[data-theme="gokyuzu"]{--sky:#dff1fb;--far:#a8dcec;--mid:#5bb3d0;--near:#1f6f8f;--ink:#0b3042;--paper:#f2fafd;--accent:#ffb067}
+[data-theme="safak"]{--sky:#ece6ff;--far:#c6bdf0;--mid:#8f86d6;--near:#4a4596;--ink:#1d1a45;--paper:#f7f5ff;--accent:#ff9fb8}
+[data-theme="deniz"]{--sky:#e0f7f4;--far:#a9e0d8;--mid:#5cb9b0;--near:#23766f;--ink:#0b3331;--paper:#f1fbf9;--accent:#7aa8ff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:"Source Serif 4",Georgia,serif;font-size:1.125rem;line-height:1.7;color:var(--ink);background:var(--paper);transition:background .6s,color .6s}
@@ -30,6 +22,9 @@ h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-heig
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 1.5rem}
+section{padding:4.5rem 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.8rem}
+h2::after{content:"";display:block;width:90px;height:9px;margin-top:.7rem;border-radius:99px;background:var(--accent)}
 
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(8px)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:.8rem;padding-bottom:.8rem}
@@ -40,59 +35,92 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-d
 
 /* ===== HERO ===== */
 .hero{position:relative;background:linear-gradient(var(--sky),var(--paper) 92%);overflow:hidden;transition:background .6s}
-.hero .wrap{padding-top:5rem;padding-bottom:13rem;position:relative;z-index:2}
+.hero .wrap{padding-top:4rem;padding-bottom:13rem;position:relative;z-index:2}
 .hero h1{font-size:clamp(2.8rem,9vw,6.5rem);font-weight:800;letter-spacing:-.03em;max-width:15ch}
 .hero p{max-width:34rem;margin-top:1.4rem;font-size:1.25rem}
-.sun{position:absolute;right:12%;top:3.5rem;width:clamp(70px,12vw,130px);aspect-ratio:1;background:var(--accent);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 12px var(--accent));transition:background .6s;animation:rise 1.6s ease-out both}
+.hero .selam{margin:0 0 .6rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.6rem}
+.el{display:inline-block;transform-origin:70% 70%;animation:sal 2.4s infinite}
+@keyframes sal{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.rozet{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.rozet li{padding:.4rem 1rem;border-radius:999px;background:#fff;border:2px solid var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;transition:transform .2s}
+.rozet li:hover{transform:translateY(-4px) rotate(-3deg)}
+.sun{position:absolute;right:12%;top:3.5rem;z-index:3;border:0;padding:0;cursor:pointer;width:clamp(70px,12vw,130px);aspect-ratio:1;background:var(--accent);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 12px var(--accent));transition:background .6s;animation:rise 1.6s ease-out both}
 @keyframes rise{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:1}}
+.bulut{position:absolute;top:30%;font-size:3rem;opacity:.7;animation:gez 38s linear infinite}
+.bulut+.bulut{top:12%;font-size:2rem;animation-duration:55s;animation-delay:-20s}
+@keyframes gez{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
 .hills{position:absolute;left:0;bottom:-1px;width:100%;height:46%;z-index:1}
 .hills path{transition:fill .6s}
 .h1{fill:var(--far)}.h2{fill:var(--mid)}.h3{fill:var(--near)}
-
-section{padding:4.5rem 0}
-h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem}
 
 /* ===== TEMA SEÇİCİ ===== */
 .picker{background:var(--near);color:var(--paper);transition:background .6s}
 .picker p{max-width:36rem;margin-bottom:1.8rem;opacity:.9}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
 .sw{all:unset;cursor:pointer;border-radius:14px;overflow:hidden;background:var(--paper);color:#222;box-shadow:0 0 0 3px transparent;transition:transform .2s,box-shadow .2s}
-.sw:hover{transform:translateY(-4px)}
+.sw:hover{transform:translateY(-4px) rotate(-1deg)}
 .sw[aria-pressed="true"]{box-shadow:0 0 0 4px var(--accent)}
 .sw:focus-visible{box-shadow:0 0 0 4px #fff}
 .sw .bars{display:flex;height:70px}.sw .bars i{flex:1}
-.sw b{display:block;padding:.6rem .9rem 0;font-family:"Bricolage Grotesque",sans-serif}
-.sw span{display:block;padding:0 .9rem .8rem;font-size:.9rem;line-height:1.4}
+.sw b{display:block;padding:.6rem .9rem .5rem;font-family:"Bricolage Grotesque",sans-serif}
 
 /* ===== KEŞİF GÜNLÜĞÜ ===== */
-.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
-.place{border-radius:18px 18px 18px 4px;padding:1.4rem;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 70%),var(--c)}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.place{border-radius:18px 18px 18px 4px;padding:1.4rem;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 70%),var(--img,none) center/cover,var(--c);transition:transform .25s}
+.place:hover{transform:translateY(-6px) rotate(-1deg)}
 .place:nth-child(2){border-radius:18px 4px 18px 18px}
-.place:nth-child(3){border-radius:4px 18px 18px 18px}
 .place h3{font-size:1.4rem;margin-bottom:.3rem}
+.place h3 a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px;cursor:zoom-in}
 .place p{font-size:.95rem;line-height:1.45}
-.note{margin-top:1.2rem;font-style:italic;opacity:.75;font-size:1rem}
 
 /* ===== HAKKIMDA ===== */
 .about{display:grid;gap:2.5rem;grid-template-columns:1.4fr 1fr}
 .about p+p{margin-top:1rem}
 .facts{list-style:none;padding:0;border-left:4px solid var(--accent);padding-left:1.4rem;display:grid;gap:1rem;align-content:start}
 .facts strong{font-family:"Bricolage Grotesque",sans-serif;display:block;font-size:1.1rem}
-.sozum{margin-top:1.6rem;padding:.4rem 0 .4rem 1.2rem;border-left:4px solid var(--accent);font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;font-weight:500;line-height:1.35}
-@media(max-width:720px){.about{grid-template-columns:1fr}nav ul{gap:.8rem;font-size:.9rem}}
+.sozum{margin-top:1.6rem;padding:.4rem 0 .4rem 1.2rem;border-left:4px solid var(--accent);font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;font-weight:500;line-height:1.35}
+@media(max-width:720px){.about{grid-template-columns:1fr}nav ul{gap:.6rem;font-size:.8rem}}
+
+/* ===== CV ve ETKİNLİK KARTLARI ===== */
+.cv-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.kart{background:#fff;border-radius:20px;padding:1.4rem;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--accent);transition:transform .25s}
+.kart:nth-child(odd){transform:rotate(-1.2deg)}
+.kart:nth-child(even){transform:rotate(1.2deg)}
+.kart:hover{transform:rotate(0) translateY(-6px)}
+.kart h3{font-size:1.3rem;margin-bottom:.7rem}
+.kart p{font-size:1rem;line-height:1.5}
+.kart p+p{margin-top:.8rem}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{padding:.3rem .8rem;border-radius:999px;background:var(--far);font-size:.95rem;transition:transform .2s}
+.chips li:hover{transform:rotate(-4deg) scale(1.1)}
+.bar{height:12px;border-radius:99px;background:var(--far);overflow:hidden;margin-top:.5rem}
+.bar i{display:block;height:100%;width:20%;background:var(--accent);border-radius:99px}
+.etkinlik-giris{max-width:38rem;margin-bottom:2rem}
+.kart .foto{display:block;margin-bottom:.9rem;cursor:zoom-in}
+.kart .foto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 
 /* ===== MÜZİK ===== */
 .muzik .wrap{max-width:700px}
 .muzik iframe{width:100%;height:152px;border:0;border-radius:12px;display:block;margin-bottom:2rem}
+.muzik .kart{margin-bottom:2.2rem}
 .muzik p{margin-bottom:1.2rem}
+.muzik .kart p{margin:0}
 
 /* ===== İLETİŞİM ===== */
 footer{background:var(--ink);color:var(--paper);padding:4rem 0 2.5rem;transition:background .6s}
-footer h2{margin-bottom:1rem}
+footer h2{margin-bottom:1.4rem}
 .links{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 3rem}
 .links a{padding:.7rem 1.3rem;border-radius:999px;background:var(--accent);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-decoration:none;transition:transform .2s}
-.links a:hover{transform:scale(1.05)}
+.links a:hover{transform:scale(1.07) rotate(-2deg)}
 small{opacity:.6}
+
+/* ===== FOTOĞRAF PENCERESİ ve KONFETİ ===== */
+dialog{border:0;background:transparent;max-width:94vw}
+dialog::backdrop{background:rgba(10,20,40,.85)}
+#lbimg{display:block;max-width:92vw;max-height:80vh;border-radius:18px}
+#lbcap{color:#fff;text-align:center;margin-top:.7rem;font-size:1rem}
+.kf{position:fixed;width:9px;height:14px;z-index:99;pointer-events:none;animation:kf 1.2s ease-out forwards}
+@keyframes kf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -101,14 +129,17 @@ small{opacity:.6}
 
 <nav><div class="wrap">
   <a class="brand" href="#">Tuana.</a>
-  <ul><li><a href="#renkler">Renkler</a></li><li><a href="#gunluk">Günlük</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#muzik">Müzik</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <ul><li><a href="#renkler">Renkler</a></li><li><a href="#gunluk">Günlük</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#cv">CV</a></li><li><a href="#etkinlikler">Etkinlikler</a></li><li><a href="#muzik">Müzik</a></li><li><a href="#iletisim">İletişim</a></li></ul>
 </div></nav>
 
 <header class="hero">
-  <div class="sun" title="Kuzey yıldızı" aria-hidden="true"></div>
+  <button class="sun" id="yildiz" title="Bana tıkla!" aria-label="Konfeti için yıldıza tıkla"></button>
+  <span class="bulut" aria-hidden="true">☁️</span><span class="bulut" aria-hidden="true">☁️</span>
   <div class="wrap">
+    <p class="selam">Selam! <span class="el">👋</span></p>
     <h1>Kuzeyin yıldızına olan sevdam.</h1>
-    <p>Merhaba, ben <strong>Tuana</strong>. Sinoplu bir sosyal hizmet öğrencisiyim. Yeni yerler keşfeder, gördüğüm renkleri kadraja alırım.</p>
+    <p>Ben <strong>Tuana Gül</strong>, Sinoplu bir sosyal hizmet öğrencisiyim. Yeni yerler keşfeder, gördüğüm renkleri kadraja alırım.</p>
+    <ul class="rozet"><li>✈️ Gezgin</li><li>📸 Doğa avcısı</li><li>🎶 Müzik aşığı</li><li>💙 Gönüllü</li></ul>
   </div>
   <svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
     <path class="h1" d="M0 140 C150 60 300 130 450 90 S750 40 900 100 S1100 80 1200 110 V300 H0Z"/>
@@ -119,44 +150,92 @@ small{opacity:.6}
 
 <section id="renkler" class="picker">
   <div class="wrap">
-    <h2>Bir renk dünyası seç</h2>
-    <p>Sitenin tamamı, çektiğim manzaralardan topladığım paletlerle değişiyor. Birine tıkla.</p>
+    <h2>Bugün hangi renkteyiz? 🎨</h2>
+    <p>Bir renk dünyası seç, sitenin tamamı değişsin. (Yıldıza da basmayı dene!)</p>
     <div class="swatches" id="swatches"></div>
   </div>
 </section>
 
 <section id="gunluk">
   <div class="wrap">
-    <h2>Keşif günlüğü</h2>
+    <h2>Keşif günlüğüm 🧭</h2>
     <div class="places">
-      <article class="place" style="--c:#3f7fc4"><h3>Hamsilos Koyu</h3><p>Denizin vadiye girdiği yer. Sabah ışığında yeşil ile turkuaz birbirine karışıyor.</p></article>
-      <article class="place" style="--c:#5aa5d6"><h3>Erfelek Şelaleleri</h3><p>Ormanın içinde su sesi, yosun yeşili ve her yer serin.</p></article>
-      <article class="place" style="--c:#7a78c8"><h3>İnceburun</h3><p>Türkiye'nin en kuzey ucu. Gün batımı turuncusunu burada yakalamak lazım.</p></article>
+      <article class="place" style="--c:#5aa5d6;--img:url(Erfelek.jpg)"><h3><a href="Erfelek.jpg" data-foto>Erfelek Şelaleleri 📷</a></h3><p>Ormanın içinde su sesi, yosun yeşili ve her yer serin.</p></article>
+      <article class="place" style="--c:#7a78c8;--img:url(inceburun.jpg)"><h3><a href="inceburun.jpg" data-foto>İnceburun 📷</a></h3><p>Türkiye'nin en kuzey ucu, benim memleketim Sinop'ta. Gün batımını burada yakalamak lazım.</p></article>
     </div>
-    <p class="note">Buraya kendi gezdiğin yerleri ekleyebilirsin. HTML'deki &lt;article&gt; bloklarını kopyalaman yeterli.</p>
   </div>
 </section>
 
 <section id="hakkimda" style="background:color-mix(in srgb,var(--far) 22%,var(--paper))">
   <div class="wrap about">
     <div>
-      <h2>Hakkımda</h2>
-      <p>Sosyal hizmet bölümünde 2. sınıftayım. İnsanlara destek olmayı, onları dinlemeyi ve toplum için bir şeyler yapmayı önemsiyorum.</p>
-      <p>Boş zamanlarımda doğaya çıkıyorum. Telefonumla ya da fotoğraf makinemle ışığı, dokuyu ve renkleri çekiyorum. Bir yandan da İngilizce kursuna gidiyorum, çünkü gezdikçe dünyayı da keşfetmek istiyorum.</p>
-      <p class="sozum">Çay zamanı, dağ yolu, kıyı türküsü... Sinop'tan ne kadar uzakta olsam da hepsi beni aynı yere, memleketime çıkarıyor. Yönüm hep kuzey.</p>
+      <h2>Hakkımda 💫</h2>
+      <p>Sinoplu bir sosyal hizmet öğrencisiyim. Şu an İstanbul Sabahattin Zaim Üniversitesi'nde 2. sınıfta okuyorum.</p>
+      <p>Semerkand Vakfı'nda 6-14 yaş aralığındaki kız çocuklarına cüz ve Kur'an dersi veriyorum, onlarla birlikte etkinlikler düzenliyoruz. Çocukların gülüşü günümün en güzel kısmı. Bir yandan da İngilizce öğreniyorum, şimdilik A1 seviyesindeyim ve devam ediyorum!</p>
+      <p>Boş zamanlarımda müzik dinler, gezer, doğayı çekerim. Her yeni yer bana yeni bir renk gösteriyor.</p>
+      <p class="sozum">İnsanların gönüllerini almak, onlara yardım etmek ve yalnız olmadıklarını hissettirmek istiyorum. 💙</p>
     </div>
     <ul class="facts">
-      <li><strong>Memleket</strong>Sinop</li>
-      <li><strong>Okuyorum</strong>Sosyal Hizmet, 2. sınıf</li>
-      <li><strong>Öğreniyorum</strong>İngilizce</li>
-      <li><strong>Seviyorum</strong>Gezmek, keşfetmek, doğa fotoğrafı</li>
+      <li><strong>🌊 Memleket</strong>Sinop</li>
+      <li><strong>🎓 Okuyorum</strong>Sosyal Hizmet, 2. sınıf</li>
+      <li><strong>🇬🇧 Öğreniyorum</strong>İngilizce (A1)</li>
+      <li><strong>🎒 Seviyorum</strong>Gezmek, keşfetmek, müzik, doğa fotoğrafı</li>
     </ul>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <h2>Özgeçmişim ✨</h2>
+    <div class="cv-grid">
+      <div class="kart"><h3>🎓 Eğitim</h3>
+        <p><strong>İstanbul Sabahattin Zaim Üniversitesi</strong><br>Sosyal Hizmet (Lisans), 2. sınıf · devam ediyor</p>
+        <p><strong>İngilizce kursu</strong><br>A1 seviyesi · devam ediyor</p></div>
+      <div class="kart"><h3>💙 Gönüllülük</h3>
+        <p><strong>Semerkand Vakfı</strong><br>6-14 yaş aralığındaki kız çocuklarına cüz ve Kur'an dersi veriyorum. Anne-kız buluşması, üç aylara özel etkinlikler ve sürprizler hazırlıyoruz.</p></div>
+      <div class="kart"><h3>🌟 Güçlü yanlarım</h3>
+        <ul class="chips"><li>🧒 Çocuklarla çalışma</li><li>🎉 Etkinlik düzenleme</li><li>👂 Aktif dinleme</li><li>🤝 Empati</li><li>💬 İletişim</li><li>👥 Takım çalışması</li></ul></div>
+      <div class="kart"><h3>🌍 Diller</h3>
+        <p><strong>Türkçe</strong> · ana dil</p>
+        <p><strong>İngilizce</strong> · A1, yolun başındayım 🌱</p>
+        <div class="bar"><i></i></div></div>
+      <div class="kart"><h3>🎒 Sevdiklerim</h3>
+        <ul class="chips"><li>🎶 Müzik</li><li>✈️ Gezmek</li><li>📸 Doğa fotoğrafı</li><li>🧭 Keşfetmek</li></ul></div>
+      <div class="kart"><h3>🎯 Hedefim</h3>
+        <p>İnsanların gönlünü almak, onlara destek olmak ve yalnız olmadıklarını hissettirmek.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="etkinlikler" style="background:color-mix(in srgb,var(--far) 22%,var(--paper))">
+  <div class="wrap">
+    <h2>Semerkand'da neler yaptık? 🎈</h2>
+    <p class="etkinlik-giris">Kız öğrencilerimizle sadece ders yapmıyoruz. Birlikte paylaşıyor, eğleniyor ve güzel anılar biriktiriyoruz.</p>
+    <div class="cv-grid">
+      <div class="kart">
+        <a class="foto" href="etkinlik1.jpg" data-foto title="Anne-kız buluşması"><img src="etkinlik1.jpg" alt="Anne-kız buluşması" loading="lazy" onerror="this.parentElement.style.display='none'"></a>
+        <h3>👩‍👧 Anne-kız buluşması</h3>
+        <p>Kızlarımızı ve annelerini bir araya getirdik. Birlikte vakit geçirdik, sohbet ettik ve güzel bir gün yaşadık.</p>
+      </div>
+      <div class="kart">
+        <a class="foto" href="etkinlik2.jpg" data-foto title="Üç aylara özel etkinlik"><img src="etkinlik2.jpg" alt="Üç aylara özel etkinlik" loading="lazy" onerror="this.parentElement.style.display='none'"></a>
+        <h3>🌙 Üç aylara özel etkinlikler</h3>
+        <p>Üç aylarda çocuklarla bu aylara özel etkinlikler hazırladık. Hem öğrendik hem eğlendik.</p>
+      </div>
+      <div class="kart">
+        <a class="foto" href="etkinlik3.jpg" data-foto title="Kur'an'a geçen kızlarımıza sürpriz"><img src="etkinlik3.jpg" alt="Sürpriz hediyeler" loading="lazy" onerror="this.parentElement.style.display='none'"></a>
+        <h3>🎁 Kur'an'a geçen kızlarımıza sürprizler</h3>
+        <p>Kur'an okumaya geçen kızlarımızın sevincini sürprizlerle taçlandırdık. Yüzlerindeki gülümseme her şeye değdi.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="muzik" class="muzik">
   <div class="wrap">
-    <h2>Bu aralar dinlediklerim</h2>
+    <h2>Kulaklığımdakiler 🎧</h2>
+    <div class="kart"><p>💛 En sevdiğim sanatçı <strong>İsmail Türüt</strong><br>🎵 En sevdiğim şarkı <strong>Kırktan Sonra</strong></p></div>
+    <iframe src="https://open.spotify.com/embed/track/7qo7nHMapvL6q0MCwjbSNI" title="İsmail Türüt - Kırktan Sonra" allow="encrypted-media" loading="lazy"></iframe>
     <p>İsmail Türüt, Çay Zamanı (Akustik)</p>
     <iframe src="https://open.spotify.com/embed/track/3quuXOCCPieEaX0Hli4CFS" title="İsmail Türüt - Çay Zamanı (Akustik)" allow="encrypted-media" loading="lazy"></iframe>
     <p>Karataş, Dağlara Çıkacağım</p>
@@ -168,8 +247,8 @@ small{opacity:.6}
 
 <footer id="iletisim">
   <div class="wrap">
-    <h2>Birlikte keşfedelim</h2>
-    <p>Bir yer önerin ya da bir fikriniz varsa yazın.</p>
+    <h2>Birlikte keşfedelim 💌</h2>
+    <p>Bir yer önerin, bir şarkı önerin ya da sadece merhaba deyin!</p>
     <div class="links">
       <a href="https://github.com/KULLANICI_ADIN">GitHub</a>
       <a href="https://instagram.com/KULLANICI_ADIN">Instagram</a>
@@ -178,19 +257,25 @@ small{opacity:.6}
     <small>© 2026 Tuana Gül. Sinop'tan sevgiyle.</small>
   </div>
 </footer>
-  <img src="gorsel1.jpeg" alt="Görsel 1" style="max-width: 100%; height: auto;">
-```img
-<img src="gorsel2.jpeg" alt="Görsel 2" style="max-width: 100%; height: auto;">
-<img src="gorsel3.jpeg" alt="Görsel 3" style="max-width: 100%; height: auto;">
-<img src="gorsel4.jpeg" alt="Görsel 4" style="max-width: 100%; height: auto;">
+
+<dialog id="lb"><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
 <script>
 const themes=[
-  {id:"kuzey",n:"Kuzey Yıldızı",d:"Buz mavisi ve yıldız sarısı",c:["#e6f3ff","#b5d8f5","#6fa8dc","#2f5f9e","#ffd96b"]},
-  {id:"gokyuzu",n:"Gökyüzü",d:"Açık mavi ve gün ışığı",c:["#dff1fb","#a8dcec","#5bb3d0","#1f6f8f","#ffb067"]},
-  {id:"safak",n:"Şafak",d:"Lavanta ve pembe",c:["#ece6ff","#c6bdf0","#8f86d6","#4a4596","#ff9fb8"]},
-  {id:"deniz",n:"Deniz köpüğü",d:"Nane ve aqua tonları",c:["#e0f7f4","#a9e0d8","#5cb9b0","#23766f","#7aa8ff"]}
+  {id:"kuzey",n:"Kuzey Yıldızı",c:["#e6f3ff","#b5d8f5","#6fa8dc","#2f5f9e","#ffd96b"]},
+  {id:"gokyuzu",n:"Gökyüzü",c:["#dff1fb","#a8dcec","#5bb3d0","#1f6f8f","#ffb067"]},
+  {id:"safak",n:"Şafak",c:["#ece6ff","#c6bdf0","#8f86d6","#4a4596","#ff9fb8"]},
+  {id:"deniz",n:"Deniz köpüğü",c:["#e0f7f4","#a9e0d8","#5cb9b0","#23766f","#7aa8ff"]}
 ];
 const box=document.getElementById("swatches");
+function konfeti(x,y){
+  const renk=["#ffd96b","#ff9fb8","#6fa8dc","#7ed6a5","#c6bdf0"];
+  for(let i=0;i<30;i++){
+    const s=document.createElement("i");s.className="kf";
+    s.style.cssText="left:"+x+"px;top:"+y+"px;background:"+renk[i%5]+";--dx:"+(Math.random()*320-160)+"px;--dy:"+(Math.random()*260+120)+"px;--r:"+(Math.random()*720)+"deg";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
+  }
+}
 function setTheme(id){
   document.documentElement.dataset.theme=id;
   box.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
@@ -199,13 +284,21 @@ function setTheme(id){
 themes.forEach(t=>{
   const b=document.createElement("button");
   b.className="sw";b.dataset.id=t.id;b.setAttribute("aria-pressed","false");
-  b.innerHTML='<div class="bars">'+t.c.map(c=>'<i style="background:'+c+'"></i>').join("")+'</div><b>'+t.n+'</b><span>'+t.d+'</span>';
-  b.onclick=()=>setTheme(t.id);
+  b.innerHTML='<div class="bars">'+t.c.map(c=>'<i style="background:'+c+'"></i>').join("")+'</div><b>'+t.n+'</b>';
+  b.onclick=e=>{setTheme(t.id);konfeti(e.clientX,e.clientY)};
   box.appendChild(b);
 });
 let saved="kuzey";
 try{saved=localStorage.getItem("tema")||"kuzey"}catch(e){}
 setTheme(themes.some(t=>t.id===saved)?saved:"kuzey");
+
+document.getElementById("yildiz").onclick=e=>konfeti(e.clientX,e.clientY);
+
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbimg"),lbc=document.getElementById("lbcap");
+document.querySelectorAll("[data-foto]").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();lbi.src=a.href;lbc.textContent=(a.title||a.textContent.replace("📷","").trim())+" (kapatmak için tıkla)";lb.showModal();
+}));
+lb.addEventListener("click",()=>lb.close());
 </script>
 </body>
 </html>
