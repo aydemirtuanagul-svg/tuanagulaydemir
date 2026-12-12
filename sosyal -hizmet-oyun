@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sosyal Hizmet Refleks & Empati Atölyesi</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --primary: #2b6cb0;
+      --primary-hover: #2c5282;
+      --emotion: #d97706;
+      --emotion-bg: #fef3c7;
+      --need: #059669;
+      --need-bg: #d1fae5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .stat-item span {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-left: 4px;
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transition: width 0.1s linear, background-color 0.3s ease;
+    }
+
+    .card-stage {
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .word-display {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .sub-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .reflex-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .action-btn {
+      padding: 16px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-emotion {
+      background: var(--emotion-bg);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-emotion:hover {
+      background: #fde68a;
+    }
+
+    .btn-need {
+      background: var(--need-bg);
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    .btn-need:hover {
+      background: #a7f3d0;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Empati Modu Stilleri */
+    .scenario-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn.correct {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .feedback-note {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: #f1f5f9;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Sosyal Hizmet Refleks & Empati Atölyesi</h1>
+      <p>Mesleki kavramlar, duygu-ihtiyaç ayrımı ve aktif dinleme için hızlı zihin egzersizi</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabReflex" onclick="switchMode('reflex')">1. Duygu & İhtiyaç Refleksi</button>
+      <button class="tab-btn" id="tabEmpathy" onclick="switchMode('empathy')">2. Empatik Tepki Pratiği</button>
+    </div>
+
+    <!-- MOD 1: REFLEKS OYUNU -->
+    <div id="reflexSection">
+      <div class="stats-bar">
+        <div class="stat-item">Puan: <span id="scoreDisplay">0</span></div>
+        <div class="stat-item">Seri: <span id="streakDisplay">0</span>🔥</div>
+        <div class="stat-item">Süre: <span id="timeDisplay">45</span>sn</div>
+      </div>
+
+      <div class="timer-bar-wrap">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+
+      <div class="card-stage" id="cardStage">
+        <div class="word-display" id="wordDisplay">Hazır mısın?</div>
+        <div class="sub-hint" id="subHint">Ekrana gelen ifadenin Duygu mu yoksa İhtiyaç mı olduğunu hızlıca seç.</div>
+      </div>
+
+      <div id="reflexStartArea">
+        <button class="primary-btn" onclick="startReflexGame()">Refleks Oyununu Başlat</button>
+      </div>
+
+      <div class="reflex-actions hidden" id="reflexControls">
+        <button class="action-btn btn-emotion" onclick="checkReflexAnswer('duygu')">1 • DUYGU</button>
+        <button class="action-btn btn-need" onclick="checkReflexAnswer('ihtiyac')">2 • İHTİYAÇ</button>
+      </div>
+    </div>
+
+    <!-- MOD 2: EMPATİK TEPKİ PRATİĞİ -->
+    <div id="empathySection" class="hidden">
+      <div class="stats-bar">
+        <div class="stat-item">Soru: <span id="empathyProgress">1 / 6</span></div>
+        <div class="stat-item">Doğru: <span id="empathyScore">0</span></div>
+      </div>
+
+      <div class="scenario-box" id="scenarioText"></div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="feedback-note" id="feedbackNote"></div>
+
+      <button class="primary-btn hidden" id="nextScenarioBtn" onclick="nextScenario()">Sonraki Durum →</button>
+    </div>
+
+    <footer>
+      Kurgusal eğitim ve zihin tazeleme aracıdır • Kişisel veri kaydetmez
+    </footer>
+  </div>
+
+  <script>
+    // --- VERİ SETİ 1: DUYGU VE İHTİYAÇ KARTLARI ---
+    const reflexItems = [
+      { text: "Çaresizlik", type: "duygu" },
+      { text: "Güvenlik", type: "ihtiyac" },
+      { text: "Öfke", type: "duygu" },
+      { text: "Aidiyet", type: "ihtiyac" },
+      { text: "Kaygı", type: "duygu" },
+      { text: "Barınma", type: "ihtiyac" },
+      { text: "Yalnızlık", type: "duygu" },
+      { text: "Anlaşılmak", type: "ihtiyac" },
+      { text: "Umutsuzluk", type: "duygu" },
+      { text: "Saygı Görmek", type: "ihtiyac" },
+      { text: "Hayal Kırıklığı", type: "duygu" },
+      { text: "Dinlenmek", type: "ihtiyac" },
+      { text: "Suçluluk", type: "duygu" },
+      { text: "Sosyal Destek", type: "ihtiyac" },
+      { text: "Huzursuzluk", type: "duygu" },
+      { text: "Özerklik / Karar Hakkı", type: "ihtiyac" },
+      { text: "Endişe", type: "duygu" },
+      { text: "Kabul Görmek", type: "ihtiyac" },
+      { text: "Kırgınlık", type: "duygu" },
+      { text: "Bilgiye Erişim", type: "ihtiyac" }
+    ];
+
+    // --- VERİ SETİ 2: EMPATİK YAKLAŞIM SENARYOLARI ---
+    const empathyScenarios = [
+      {
+        statement: "Danışan: \"Buraya gelmemin bir şeyi değiştireceğini sanmıyorum, daha önce de çok yere başvurdum.\"",
+        options: [
+          { text: "Öyle düşünmeyin, biz diğer kurumlara benzemeyiz, hemen çözeriz.", correct: false },
+          { text: "Daha önceki girişimlerinizden sonuç alamamak sizi yormuş ve umudunuzu kırmış görünüyor. Bugün birlikte neye öncelik verebileceğimize bakalım.", correct: true },
+          { text: "Sürekli olumsuz düşünürseniz zaten ilerleyemeyiz, biraz pozitif olun.", correct: false }
+        ],
+        explanation: "Empatik yansıtma, danışanın geçmiş hayal kırıklığını küçümsemeden veya gerçekçi olmayan sözler vermeden duygusunu kabul eder."
+      },
+      {
+        statement: "Danışan: \"Çocuğuma yetemiyorum gibi hissediyorum, her şeye tek başıma koşturmaktan tükendim.\"",
+        options: [
+          { text: "Her anne-baba bazen yorulur, büyüyünce geçer merak etmeyin.", correct: false },
+          { text: "Tek başınıza tüm sorumluluğu taşırken çok yorulmuşsunuz. Bu yükü hafifletmek için çevrenizde veya kurumlarda hangi destekleri devreye alabiliriz?", correct: true },
+          { text: "Keşke daha önce yardım isteseydiniz, bu kadar biriktirmeseydiniz.", correct: false }
+        ],
+        explanation: "Güçlendirme (empowerment) odağında önce kişinin yükü onaylanır, ardından mevcut ve kurumsal kaynaklar birlikte keşfedilir."
+      },
+      {
+        statement: "Danışan: \"Formları doldururken çok zorlanıyorum, kendimi yetersiz hissediyorum.\"",
+        options: [
+          { text: "Resmi evraklar herkes için karmaşık olabilir, isterseniz madde madde birlikte ilerleyelim.", correct: true },
+          { text: "Çok basit aslında, şuraya adınızı şuraya adresinizi yazacaksınız.", correct: false },
+          { text: "Ben sizin yerinize hepsini doldururum, siz hiç uğraşmayın.", correct: false }
+        ],
+        explanation: "Kişinin yerine yapmak yerine 'birlikte ilerlemek' hem kaygıyı azaltır hem de danışanın öz yeterliliğini korur."
+      },
+      {
+        statement: "Danışan: \"Komşularım durumumu öğrenirse diye çok çekiniyorum, kimseye güvenemiyorum.\"",
+        options: [
+          { text: "Gizlilik ilkemiz gereği paylaştığınız hiçbir bilgi izniniz olmadan üçüncü kişilerle paylaşılmaz; içiniz rahat olsun.", correct: true },
+          { text: "Komşuların ne dediğine bu kadar takılmayın, herkes kendi işine baksın.", correct: false },
+          { text: "Utanılacak bir şey yapmıyorsunuz ki neden saklıyorsunuz?", correct: false }
+        ],
+        explanation: "Mesleki gizlilik sınırını açıkça belirtmek güven ilişkisinin temelidir ve kaygıyı doğrudan yatıştırır."
+      },
+      {
+        statement: "Danışan: \"Bugün görüşmeye geç kaldığım için özür dilerim, otobüsü kaçırdım ve çok stres oldum.\"",
+        options: [
+          { text: "Bir dahaki sefere daha erken çıkın, süremiz kısıtlı.", correct: false },
+          { text: "Buraya yetişmek için çabaladığınızı görüyorum, şu an buradasınız. Kalan süremizi en verimli şekilde değerlendirelim.", correct: true },
+          { text: "Ulaşım İstanbul'da hep böyle zaten, alıştık artık.", correct: false }
+        ],
+        explanation: "Suçluluk duygusunu artırmadan çabayı takdir etmek ve kalan zamana odaklanmak görüşme motivasyonunu korur."
+      },
+      {
+        statement: "Danışan: \"Hangi seçeneği seçeceğime siz karar verin, ben artık düşünemiyorum.\"",
+        options: [
+          { text: "Bence kesinlikle ilk seçeneği seçmelisiniz, en mantıklısı o.", correct: false },
+          { text: "Karar vermek şu an çok ağır geliyor olabilir. Seçeneklerin artılarını ve eksilerini birlikte netleştirelim ki size en uygun kararı siz verebilesiniz.", correct: true },
+          { text: "Karar veremiyorsanız bugün görüşmeyi kapatalım, haftaya gelirsiniz.", correct: false }
+        ],
+        explanation: "Kendi kaderini tayin hakkı (self-determinasyon) gereği uzman karar verici değil, karar sürecini kolaylaştırıcıdır."
+      }
+    ];
+
+    // --- REFLEKS OYUNU DEĞİŞKENLERİ ---
+    let score = 0;
+    let streak = 0;
+    let timeLeft = 45;
+    let timerInterval = null;
+    let currentItem = null;
+    let isPlaying = false;
+    let lastIndex = -1;
+
+    function switchMode(mode) {
+      document.getElementById('tabReflex').classList.toggle('active', mode === 'reflex');
+      document.getElementById('tabEmpathy').classList.toggle('active', mode === 'empathy');
+      document.getElementById('reflexSection').classList.toggle('hidden', mode !== 'reflex');
+      document.getElementById('empathySection').classList.toggle('hidden', mode !== 'empathy');
+
+      if (mode === 'empathy') {
+        stopReflexGame();
+        initEmpathyMode();
+      }
+    }
+
+    function startReflexGame() {
+      score = 0;
+      streak = 0;
+      timeLeft = 45;
+      isPlaying = true;
+      updateReflexStats();
+
+      document.getElementById('reflexStartArea').classList.add('hidden');
+      document.getElementById('reflexControls').classList.remove('hidden');
+      document.getElementById('subHint').textContent = "Klavyede 1 (Duygu) veya 2 (İhtiyaç) tuşlarını da kullanabilirsin";
+
+      nextReflexWord();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateReflexStats();
+        const pct = (timeLeft / 45) * 100;
+        const bar = document.getElementById('timerBar');
+        bar.style.width = pct + '%';
+        bar.style.backgroundColor = timeLeft <= 10 ? '#dc2626' : '#2b6cb0';
+
+        if (timeLeft <= 0) {
+          endReflexGame();
+        }
+      }, 1000);
+    }
+
+    function stopReflexGame() {
+      isPlaying = false;
+      clearInterval(timerInterval);
+    }
+
+    function endReflexGame() {
+      stopReflexGame();
+      document.getElementById('reflexControls').classList.add('hidden');
+      document.getElementById('reflexStartArea').classList.remove('hidden');
+      document.getElementById('reflexStartArea').querySelector('button').textContent = "Tekrar Oyna";
+      document.getElementById('wordDisplay').textContent = `Süre Doldu! Toplam Puan: ${score}`;
+      document.getElementById('subHint').textContent = "Zihinsel ısınma tamamlandı. İstersen Empatik Tepki moduna geçebilirsin.";
+    }
+
+    function nextReflexWord() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * reflexItems.length);
+      } while (idx === lastIndex);
+      lastIndex = idx;
+      currentItem = reflexItems[idx];
+
+      const wordEl = document.getElementById('wordDisplay');
+      wordEl.textContent = currentItem.text;
+    }
+
+    function checkReflexAnswer(choice) {
+      if (!isPlaying || !currentItem) return;
+
+      const stage = document.getElementById('cardStage');
+      if (choice === currentItem.type) {
+        streak++;
+        score += 10 + Math.min(streak * 2, 20);
+        stage.style.borderColor = '#059669';
+      } else {
+        streak = 0;
+        score = Math.max(0, score - 5);
+        stage.style.borderColor = '#dc2626';
+      }
+
+      setTimeout(() => {
+        stage.style.borderColor = '#cbd5e1';
+      }, 220);
+
+      updateReflexStats();
+      nextReflexWord();
+    }
+
+    function updateReflexStats() {
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('streakDisplay').textContent = streak;
+      document.getElementById('timeDisplay').textContent = timeLeft;
+    }
+
+    // Klavye kısayolu (1 ve 2 tuşları)
+    document.addEventListener('keydown', (e) => {
+      if (!isPlaying) return;
+      if (e.key === '1') checkReflexAnswer('duygu');
+      if (e.key === '2') checkReflexAnswer('ihtiyac');
+    });
+
+    // --- EMPATİK TEPKİ MODU ---
+    let currentScenarioIdx = 0;
+    let empathyScore = 0;
+
+    function initEmpathyMode() {
+      currentScenarioIdx = 0;
+      empathyScore = 0;
+      renderScenario();
+    }
+
+    function renderScenario() {
+      const total = empathyScenarios.length;
+      document.getElementById('empathyProgress').textContent = `${currentScenarioIdx + 1} / ${total}`;
+      document.getElementById('empathyScore').textContent = empathyScore;
+
+      const item = empathyScenarios[currentScenarioIdx];
+      document.getElementById('scenarioText').textContent = item.statement;
+
+      const list = document.getElementById('optionsList');
+      list.innerHTML = '';
+
+      const feedback = document.getElementById('feedbackNote');
+      feedback.style.display = 'none';
+      feedback.textContent = '';
+
+      const nextBtn = document.getElementById('nextScenarioBtn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = currentScenarioIdx === total - 1 ? "Sonucu Gör" : "Sonraki Durum →";
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.onclick = () => selectEmpathyOption(btn, opt.correct, item.explanation);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectEmpathyOption(clickedBtn, isCorrect, explanation) {
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (empathyScenarios[currentScenarioIdx].options[i].correct) {
+          b.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        empathyScore++;
+        document.getElementById('empathyScore').textContent = empathyScore;
+      } else {
+        clickedBtn.classList.add('wrong');
+      }
+
+      const feedback = document.getElementById('feedbackNote');
+      feedback.textContent = (isCorrect ? "Doğru Yaklaşım: " : "Değerlendirme: ") + explanation;
+      feedback.style.display = 'block';
+
+      document.getElementById('nextScenarioBtn').classList.remove('hidden');
+    }
+
+    function nextScenario() {
+      currentScenarioIdx++;
+      if (currentScenarioIdx < empathyScenarios.length) {
+        renderScenario();
+      } else {
+        document.getElementById('scenarioText').textContent =
+          `Pratik Tamamlandı! ${empathyScenarios.length} durumun ${empathyScore} tanesinde en yapıcı empatik yaklaşımı seçtin.`;
+        document.getElementById('optionsList').innerHTML = '';
+        document.getElementById('feedbackNote').style.display = 'none';
+
+        const nextBtn = document.getElementById('nextScenarioBtn');
+        nextBtn.textContent = "Baştan Başla";
+        nextBtn.onclick = () => {
+          nextBtn.onclick = nextScenario;
+          initEmpathyMode();
+        };
+      }
+    }
+  </script>
+</body>
+</html>
